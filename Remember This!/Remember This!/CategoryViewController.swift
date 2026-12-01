@@ -19,7 +19,6 @@ class CategoryViewController: UIViewController {
         super.viewDidLoad()
     title = "Choose Category"
 
-        // Do any additional setup after loading the view.
     }
     
     @IBAction func categoryButtonTapped(_ sender: UIButton) {
