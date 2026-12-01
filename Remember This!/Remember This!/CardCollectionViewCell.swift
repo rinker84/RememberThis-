@@ -10,7 +10,7 @@ import UIKit
 class CardCollectionViewCell: UICollectionViewCell {
     @IBOutlet weak var cardImageView: UIImageView!
 
-    /// Shown in place of the image when no asset exists for the card's value yet.
+    /// placeholder label
     private let fallbackLabel = UILabel()
 
     override func awakeFromNib() {
