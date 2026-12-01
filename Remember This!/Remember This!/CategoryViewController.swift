@@ -24,7 +24,7 @@ class CategoryViewController: UIViewController {
     
     @IBAction func categoryButtonTapped(_ sender: UIButton) {
         
-        guard let category = sender.titleLabel?.text else { return }
+        guard let category = sender.configuration?.title ?? sender.titleLabel?.text else { return }
         selectedCategory = category
         
         switch difficultySegmentedControl.selectedSegmentIndex {
