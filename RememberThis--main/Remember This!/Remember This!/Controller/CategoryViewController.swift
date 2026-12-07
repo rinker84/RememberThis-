@@ -7,6 +7,7 @@
 
 import UIKit
 
+/// Category and difficulty picker.
 class CategoryViewController: UIViewController {
 
     
@@ -21,6 +22,7 @@ class CategoryViewController: UIViewController {
 
     }
     
+    /// Starts a game in the tapped category.
     @IBAction func categoryButtonTapped(_ sender: UIButton) {
         
         guard let category = sender.configuration?.title ?? sender.titleLabel?.text else { return }
@@ -39,6 +41,7 @@ class CategoryViewController: UIViewController {
     
     // MARK: - Navigation
 
+    /// Sends the choices to the game screen.
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "startGameSegue" {
             if let gameVC = segue.destination as? GameViewController {

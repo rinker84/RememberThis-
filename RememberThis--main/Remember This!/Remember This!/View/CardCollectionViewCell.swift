@@ -7,12 +7,14 @@
 
 import UIKit
 
+/// One card on the board.
 class CardCollectionViewCell: UICollectionViewCell {
     @IBOutlet weak var cardImageView: UIImageView!
 
-    /// placeholder label
+    /// Shows the name if there's no picture.
     private let fallbackLabel = UILabel()
 
+    /// One-time cell setup.
     override func awakeFromNib() {
         super.awakeFromNib()
 
@@ -30,6 +32,7 @@ class CardCollectionViewCell: UICollectionViewCell {
         contentView.addSubview(fallbackLabel)
     }
 
+    /// Sizes the image and label.
     override func layoutSubviews() {
         super.layoutSubviews()
         let inset = contentView.bounds.width * 0.1
@@ -37,14 +40,15 @@ class CardCollectionViewCell: UICollectionViewCell {
         fallbackLabel.frame = contentView.bounds.insetBy(dx: 4, dy: 4)
     }
 
-    func configure(with card: Card) {
+    /// Draws the card face up or face down.
+    func configure(with card: Card, image: UIImage? = nil) {
         if card.isFaceUp || card.isMatched {
-            // Front of the card: the asset named after the card's value, or its name as text.
+            // Front of the card.
             backgroundColor = .secondarySystemBackground
-            let image = UIImage(named: card.value)
-            cardImageView.image = image
+            let picture = image ?? UIImage(named: card.value)
+            cardImageView.image = picture
             cardImageView.tintColor = nil
-            fallbackLabel.text = image == nil ? card.value : nil
+            fallbackLabel.text = picture == nil ? card.value : nil
             contentView.alpha = card.isMatched ? 0.4 : 1.0
         } else {
             // Back of the card.
